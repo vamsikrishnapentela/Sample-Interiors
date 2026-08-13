@@ -9,8 +9,8 @@ export const projects = [
     description: "A complete transformation of a 3BHK apartment focusing on open spaces, natural light, and custom storage solutions.",
     challenge: "The client wanted a modern home while maximizing storage and maintaining an open feel.",
     approach: "We redesigned the layout, introduced custom storage and used a warm neutral palette.",
-    beforeImage: "https://images.unsplash.com/photo-1588880331179-bc9b93a8cb65?auto=format&fit=crop&q=80&w=1000",
-    afterImage: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&q=80&w=1000",
+    beforeImage: "/before.png",
+    afterImage: "/after.png",
     gallery: [
       "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&q=80&w=800",
       "https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&q=80&w=800"
@@ -104,7 +104,7 @@ export const services = [
     title: "Living Room Interiors",
     description: "Create a welcoming statement space that reflects your personality.",
     icon: "Sofa",
-    image: "https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&q=80&w=1000",
+    image: "https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?auto=format&fit=crop&q=80&w=1000",
     includes: ["Furniture Layout", "Entertainment Units", "Soft Furnishings", "Wall Treatments"]
   },
   {

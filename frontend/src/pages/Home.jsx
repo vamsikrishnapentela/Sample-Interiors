@@ -5,21 +5,39 @@ import { businessConfig } from '../config/business';
 import { projects, services, testimonials, faqs } from '../data/content';
 import BeforeAfterSlider from '../components/BeforeAfterSlider';
 import CountUp from '../components/CountUp';
+import { useState, useEffect } from 'react';
+
+const heroImages = [
+  "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&q=80&w=2000",
+  "https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&q=80&w=2000",
+  "https://images.unsplash.com/photo-1600210491892-03d54c0aaf87?auto=format&fit=crop&q=80&w=2000"
+];
 
 const Home = () => {
+  const [currentSlide, setCurrentSlide] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrentSlide((prev) => (prev + 1) % heroImages.length);
+    }, 5000);
+    return () => clearInterval(timer);
+  }, []);
   return (
     <div className="w-full">
       {/* SECTION 1 - HERO */}
       <section className="relative h-screen min-h-[600px] flex items-center justify-center pt-20">
         <div className="absolute inset-0 z-0 bg-black">
-          <picture>
-            <source media="(min-width: 768px)" srcSet="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&q=80&w=2000" />
-            <img 
-              src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&q=80&w=1000" 
+          {heroImages.map((img, index) => (
+            <motion.img 
+              key={index}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: currentSlide === index ? 0.6 : 0 }}
+              transition={{ duration: 1.5 }}
+              src={img} 
               alt="Premium Interior" 
-              className="w-full h-full object-cover object-center opacity-60"
+              className="absolute inset-0 w-full h-full object-cover object-center"
             />
-          </picture>
+          ))}
         </div>
         
         <div className="container relative z-10 mx-auto px-6 lg:px-12 text-center text-white">
@@ -163,8 +181,8 @@ const Home = () => {
             </div>
             <div className="order-1 lg:order-2">
               <BeforeAfterSlider 
-                beforeImage="https://images.unsplash.com/photo-1588880331179-bc9b93a8cb65?auto=format&fit=crop&q=80&w=1000"
-                afterImage="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&q=80&w=1000"
+                beforeImage="/before.png"
+                afterImage="/after.png"
               />
             </div>
           </div>
